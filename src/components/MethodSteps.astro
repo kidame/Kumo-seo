@@ -1,0 +1,38 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import type { MethodStep } from '../data/types';
+import { methodSteps as defaultSteps, methodSection } from '../data/method-steps';
+
+interface Props {
+  steps?: MethodStep[];
+  sectionLabel?: string;
+  headingHtml?: string;
+  intro?: string;
+}
+
+const {
+  steps = defaultSteps,
+  sectionLabel = methodSection.label,
+  headingHtml = methodSection.headingHtml,
+  intro = methodSection.intro,
+} = Astro.props;
+---
+<!-- ═══ METHOD ═══ -->
+<section class="method" id="methode">
+  <div class="container">
+    <SectionLabel text={sectionLabel} />
+    <h2 class="reveal" set:html={headingHtml} />
+    <p class="method-intro reveal">{intro}</p>
+
+    <div class="method-steps reveal">
+      {steps.map((step) => (
+        <div class="method-step">
+          <div class="step-number">{step.number}</div>
+          <div class="step-kanji" set:html={step.kanjiHtml} />
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

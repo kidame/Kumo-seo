@@ -1,0 +1,13 @@
+---
+interface Props {
+  text: string;
+  buttonText: string;
+  buttonHref: string;
+}
+const { text, buttonText, buttonHref } = Astro.props;
+---
+<!-- ═══ MID-PAGE CTA ═══ -->
+<div class="mid-cta reveal">
+  <p>{text}</p>
+  <a href={buttonHref} class="btn-primary">{buttonText}</a>
+</div>

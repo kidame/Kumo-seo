@@ -1,0 +1,46 @@
+---
+import { stickyCta as defaults } from '../data/navigation';
+
+interface Props {
+  text?: string;
+  href?: string;
+}
+
+const {
+  text = defaults.text,
+  href = defaults.href,
+} = Astro.props;
+---
+<!-- ═══ STICKY MOBILE CTA ═══ -->
+<div class="sticky-cta" id="stickyCta">
+  <a href={href} class="btn-primary">{text}</a>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const stickyCta = document.getElementById('stickyCta');
+  if (!stickyCta) return;
+
+  const heroSection = document.querySelector('.hero');
+  if (heroSection) {
+    const stickyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+          stickyCta.classList.add('visible');
+        } else {
+          stickyCta.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0 });
+    stickyObserver.observe(heroSection);
+  } else {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        stickyCta.classList.add('visible');
+      } else {
+        stickyCta.classList.remove('visible');
+      }
+    }, { passive: true });
+  }
+});
+</script>

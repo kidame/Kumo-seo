@@ -1,0 +1,110 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Hero from '../../components/Hero.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+
+import { pages } from '../../data/seo-pages';
+
+const page = pages.creationSiteWeb;
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonical={page.canonical}
+>
+
+<Breadcrumbs items={page.breadcrumbs} />
+
+<Hero
+  tagline={page.hero.tagline}
+  title={page.hero.title}
+  subtitle={page.hero.subtitle}
+  ctaPrimary={page.hero.ctaPrimary}
+/>
+
+<!-- ═══ POURQUOI LE SUR-MESURE ═══ -->
+<section class="services">
+  <div class="container">
+    <SectionLabel text="Approche" />
+    <h2 class="reveal">Pourquoi le sur-mesure ?</h2>
+    <div class="services-intro reveal">
+      <p>WordPress repr&eacute;sente environ 40% du web, mais pour un site vitrine de 5 &agrave; 8 pages, le sur-mesure offre un meilleur contr&ocirc;le sur la performance, la s&eacute;curit&eacute; et le poids des pages. Les th&egrave;mes WordPress sont con&ccedil;us pour couvrir tous les cas de figure, ce qui les rend souvent plus lourds que n&eacute;cessaire.</p>
+    </div>
+    <div class="services-intro reveal" style="margin-top: -2rem;">
+      <p>Mon approche : coder exactement ce dont votre site a besoin, rien de plus. Le r&eacute;sultat est g&eacute;n&eacute;ralement plus rapide et plus simple &agrave; maintenir sur la dur&eacute;e.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STACK TECHNIQUE ═══ -->
+<section class="deliverable">
+  <div class="container">
+    <SectionLabel text="Stack technique" />
+    <h2 class="reveal">Technologies utilis&eacute;es</h2>
+
+    <div class="del-grid reveal" style="margin-top: 3rem;">
+      <div class="del-card">
+        <h4>Code &amp; Framework</h4>
+        <ul class="del-list">
+          <li>HTML / CSS / JavaScript natif</li>
+          <li>React pour les interfaces dynamiques</li>
+          <li>Astro pour la g&eacute;n&eacute;ration statique (SSG)</li>
+          <li>Code propre, s&eacute;mantique, accessible</li>
+        </ul>
+      </div>
+      <div class="del-card">
+        <h4>SEO &amp; Performance</h4>
+        <ul class="del-list">
+          <li>SEO technique int&eacute;gr&eacute; d&egrave;s la conception</li>
+          <li>Balises, structure, schema.org, sitemap, robots.txt</li>
+          <li>Performance cible 90+ sur Google PageSpeed</li>
+          <li>Responsive mobile-first</li>
+        </ul>
+      </div>
+      <div class="del-card">
+        <h4>Process de cr&eacute;ation</h4>
+        <ul class="del-list">
+          <li>Brief &amp; analyse des besoins</li>
+          <li>Design sur-mesure selon votre identit&eacute;</li>
+          <li>D&eacute;veloppement et int&eacute;gration</li>
+          <li>Livraison sous 4 semaines</li>
+        </ul>
+      </div>
+      <div class="del-card">
+        <h4>H&eacute;bergement</h4>
+        <ul class="del-list">
+          <li>Serveurs suisses Infomaniak inclus</li>
+          <li>&Agrave; partir de CHF 15.&ndash;/mois</li>
+          <li>Certificat SSL inclus</li>
+          <li>Sauvegardes automatiques</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TARIF ═══ -->
+<section class="page-section">
+  <div class="container">
+    <div class="reveal" style="max-width: 600px;">
+      <SectionLabel text="Tarif" />
+      <h2 style="margin-bottom: 1rem;">Site vitrine 5-8 pages</h2>
+      <p style="font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem;">CHF 3'000.&ndash; &agrave; 5'000.&ndash;</p>
+      <p style="color: var(--text-muted); font-size: 0.8rem;">Livr&eacute; sous 4 semaines &middot; H&eacute;bergement &agrave; partir de CHF 15.&ndash;/mois</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Premier pas</div>
+    <h2 class="reveal">Un projet en t&ecirc;te ?</h2>
+    <p class="reveal">D&eacute;crivez votre besoin et je vous r&eacute;ponds sous 24 heures avec une premi&egrave;re estimation.</p>
+    <a href="/contact/" class="btn-primary reveal">Demander un devis &rarr;</a>
+  </div>
+</section>
+
+</Layout>

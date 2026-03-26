@@ -1,0 +1,23 @@
+---
+import type { MetricItem } from '../data/types';
+import { metricsItems as defaultItems } from '../data/metrics';
+
+interface Props {
+  items?: MetricItem[];
+}
+
+const { items = defaultItems } = Astro.props;
+---
+<!-- ═══ METRICS BAR ═══ -->
+<section class="metrics-bar">
+  <div class="container">
+    <div class="metrics-grid">
+      {items.map((item) => (
+        <div class="metric reveal">
+          <div class="metric-value" set:html={item.valueHtml} />
+          <div class="metric-label">{item.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

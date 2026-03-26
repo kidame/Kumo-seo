@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import ZonesSection from '../components/ZonesSection.astro';
+
+import { pages } from '../data/seo-pages';
+import { aboutData } from '../data/about';
+
+const page = pages.aPropos;
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonical={page.canonical}
+>
+
+<Breadcrumbs items={page.breadcrumbs} />
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" style="padding-top: clamp(1.5rem, 4vw, 3rem);">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <SectionLabel text={aboutData.sectionLabel} />
+        <h1 class="reveal" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; margin-bottom: 2rem;" set:html={aboutData.headingHtml} />
+        {aboutData.paragraphs.map((p) => (
+          <p class="reveal">{p}</p>
+        ))}
+
+        <div class="about-stack reveal">
+          <h4>{aboutData.stackHeading}</h4>
+          <div class="stack-tags">
+            {aboutData.stackTags.map((tag) => (
+              <span class="stack-tag">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="about-facts reveal">
+        <h4>{aboutData.factsHeading}</h4>
+        {aboutData.facts.map((fact) => (
+          <div class="fact-item">
+            <div class="fact-key">{fact.key}</div>
+            <div class="fact-value">{fact.value}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PHOTO PLACEHOLDER ═══ -->
+<section class="page-section">
+  <div class="container">
+    <div class="reveal" style="border: 1px dashed var(--border-light); padding: 3rem 2rem; text-align: center; max-width: 400px;">
+      <p style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.8rem;">[ Photo - &agrave; venir ]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ZONES ═══ -->
+<ZonesSection />
+
+</Layout>

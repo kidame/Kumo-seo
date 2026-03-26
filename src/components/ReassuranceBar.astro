@@ -1,0 +1,23 @@
+---
+import type { ReassuranceItem } from '../data/types';
+import { reassuranceItems as defaultItems } from '../data/reassurance';
+
+interface Props {
+  items?: ReassuranceItem[];
+}
+
+const { items = defaultItems } = Astro.props;
+---
+<!-- ═══ REASSURANCE BAR ═══ -->
+<section class="reassurance">
+  <div class="container">
+    <div class="reassurance-grid">
+      {items.map((item) => (
+        <div class="reassurance-item">
+          <span class="reassurance-icon" set:html={item.icon} />
+          <span>{item.text}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

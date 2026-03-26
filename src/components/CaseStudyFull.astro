@@ -1,0 +1,41 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import type { CaseStudyMetric } from '../data/types';
+import { caseStudyFull as defaults } from '../data/case-studies';
+
+interface Props {
+  sectionLabel?: string;
+  heading?: string;
+  intro?: string;
+  metrics?: CaseStudyMetric[];
+  footerHtml?: string;
+}
+
+const {
+  sectionLabel = defaults.sectionLabel,
+  heading = defaults.heading,
+  intro = defaults.intro,
+  metrics = defaults.metrics,
+  footerHtml = defaults.footerHtml,
+} = Astro.props;
+---
+<!-- ═══ CASE STUDY FULL ═══ -->
+<section class="case-study">
+  <div class="container">
+    <SectionLabel text={sectionLabel} />
+    <h2 class="reveal">{heading}</h2>
+    <p class="case-intro reveal">{intro}</p>
+
+    <div class="case-grid reveal">
+      {metrics.map((m) => (
+        <div class="case-card">
+          <div class="case-metric" set:html={m.valueHtml} />
+          <div class="case-label">{m.label}</div>
+          <div class="case-detail">{m.detail}</div>
+        </div>
+      ))}
+    </div>
+
+    <p class="case-footer reveal" set:html={footerHtml} />
+  </div>
+</section>

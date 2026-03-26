@@ -1,0 +1,14 @@
+---
+import { scrollIndicatorText as defaultText } from '../data/navigation';
+
+interface Props {
+  text?: string;
+}
+
+const { text = defaultText } = Astro.props;
+---
+<!-- ═══ SCROLL INDICATOR ═══ -->
+<div class="scroll-indicator">
+  <span>{text}</span>
+  <div class="scroll-line"></div>
+</div>

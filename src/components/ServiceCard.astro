@@ -1,0 +1,47 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  description: string;
+  details?: string[];
+  price?: string;
+  priceLabel?: string;
+  priceNote?: string;
+  ctaText?: string;
+  ctaHref?: string;
+}
+
+const {
+  number,
+  title,
+  description,
+  details,
+  price,
+  priceLabel,
+  priceNote,
+  ctaText,
+  ctaHref,
+} = Astro.props;
+---
+<div class="service-card">
+  <div class="service-number">{number}</div>
+  <h3 set:html={title} />
+  <p>{description}</p>
+  {details && details.length > 0 && (
+    <ul class="service-details">
+      {details.map(item => <li>{item}</li>)}
+    </ul>
+  )}
+  {price && (
+    <div class="service-price">
+      {priceLabel && <div class="service-price-label">{priceLabel}</div>}
+      <div class="service-price-value" set:html={price} />
+      {priceNote && <div class="service-price-note">{priceNote}</div>}
+    </div>
+  )}
+  {ctaText && ctaHref && (
+    <div style="margin-top: 1.5rem;">
+      <a href={ctaHref} class="btn-secondary">{ctaText}</a>
+    </div>
+  )}
+</div>

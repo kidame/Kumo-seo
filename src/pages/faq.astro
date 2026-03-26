@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import FAQItem from '../components/FAQItem.astro';
+
+import { pages, buildFaqSchema } from '../data/seo-pages';
+import { faqEntries } from '../data/faq';
+
+const page = pages.faq;
+const faqSchema = buildFaqSchema();
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonical={page.canonical}
+  jsonLd={faqSchema}
+>
+
+<Breadcrumbs items={page.breadcrumbs} />
+
+<section class="faq" style="padding-top: clamp(1.5rem, 4vw, 3rem);">
+  <div class="container">
+    <SectionLabel text="Questions fr&eacute;quentes" />
+    <h1 class="reveal" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; margin-bottom: 3rem;">Questions fr&eacute;quentes</h1>
+
+    <div class="faq-list reveal">
+      {faqEntries.map(item => (
+        <FAQItem question={item.question} answer={item.answer} />
+      ))}
+    </div>
+  </div>
+</section>
+
+</Layout>

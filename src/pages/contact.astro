@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ZonesSection from '../components/ZonesSection.astro';
+
+import { pages } from '../data/seo-pages';
+import { contactSection } from '../data/contact';
+
+const page = pages.contact;
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonical={page.canonical}
+>
+
+<Breadcrumbs items={page.breadcrumbs} />
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact" style="padding-top: clamp(1.5rem, 4vw, 3rem);">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <SectionLabel text={contactSection.sectionLabel} />
+        <h1 class="reveal" style="font-size: clamp(1.5rem, 3.5vw, 1.8rem); font-weight: 700; margin-bottom: 1.5rem;">{contactSection.heading}</h1>
+        <p class="contact-text reveal">{contactSection.intro}</p>
+
+        <div class="reveal">
+          {contactSection.infoItems.map((item) => (
+            <div class="contact-info-item">
+              <span class="contact-info-label">{item.label}</span>
+              <span class="contact-info-value">{item.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <ContactForm />
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ZONES ═══ -->
+<ZonesSection />
+
+</Layout>

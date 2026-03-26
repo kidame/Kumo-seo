@@ -1,0 +1,38 @@
+---
+import ScrollIndicator from './ScrollIndicator.astro';
+
+interface Props {
+  tagline: string;
+  title: string;
+  subtitle: string;
+  ctaPrimary?: { text: string; href: string };
+  ctaSecondary?: { text: string; href: string };
+  showScrollIndicator?: boolean;
+}
+
+const {
+  tagline,
+  title,
+  subtitle,
+  ctaPrimary,
+  ctaSecondary,
+  showScrollIndicator = false,
+} = Astro.props;
+---
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">{tagline}</div>
+      <h1 set:html={title} />
+      <p class="hero-sub">{subtitle}</p>
+      {(ctaPrimary || ctaSecondary) && (
+        <div class="hero-actions">
+          {ctaPrimary && <a href={ctaPrimary.href} class="btn-primary">{ctaPrimary.text}</a>}
+          {ctaSecondary && <a href={ctaSecondary.href} class="btn-secondary">{ctaSecondary.text}</a>}
+        </div>
+      )}
+    </div>
+    {showScrollIndicator && <ScrollIndicator />}
+  </div>
+</section>

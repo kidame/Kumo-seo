@@ -1,0 +1,28 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import type { ZonesData } from '../data/types';
+import { zonesData as defaultData } from '../data/zones';
+
+interface Props {
+  data?: ZonesData;
+}
+
+const { data = defaultData } = Astro.props;
+---
+<!-- ═══ ZONES & CLIENTS ═══ -->
+<section class="zones">
+  <div class="container">
+    <div class="zones-grid reveal">
+      <div class="zones-col">
+        <SectionLabel text={data.clients.sectionLabel} />
+        <h3>{data.clients.heading}</h3>
+        <p set:html={data.clients.descriptionHtml} />
+      </div>
+      <div class="zones-col">
+        <SectionLabel text={data.zones.sectionLabel} />
+        <h3>{data.zones.heading}</h3>
+        <p set:html={data.zones.descriptionHtml} />
+      </div>
+    </div>
+  </div>
+</section>

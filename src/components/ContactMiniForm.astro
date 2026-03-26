@@ -1,0 +1,45 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import { contactMiniSection as defaults } from '../data/contact';
+
+interface Props {
+  sectionLabel?: string;
+  heading?: string;
+  description?: string;
+}
+
+const {
+  sectionLabel = defaults.sectionLabel,
+  heading = defaults.heading,
+  description = defaults.description,
+} = Astro.props;
+---
+<!-- ═══ CONTACT MINI FORM ═══ -->
+<section class="contact" style="padding: 6rem 0;">
+  <div class="container">
+    <div style="max-width: 600px;">
+      <SectionLabel text={sectionLabel} />
+      <h2 class="reveal">{heading}</h2>
+      <p class="contact-text reveal">{description}</p>
+      <form class="contact-form reveal" action="https://formspree.io/f/{FORM_ID}" method="POST">
+        <input type="text" name="_gotcha" style="display:none">
+        <input type="hidden" name="message" value="Demande de diagnostic depuis la page d'accueil">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="mini-name">Nom</label>
+            <input type="text" id="mini-name" name="name" placeholder="Votre nom" required>
+          </div>
+          <div class="form-group">
+            <label for="mini-email">Email</label>
+            <input type="email" id="mini-email" name="email" placeholder="votre@email.ch" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mini-website">URL de votre site</label>
+          <input type="url" id="mini-website" name="website" placeholder="https://votre-site.ch">
+        </div>
+        <button type="submit" class="btn-primary" style="align-self:flex-start;">Demander un diagnostic gratuit &rarr;</button>
+      </form>
+    </div>
+  </div>
+</section>

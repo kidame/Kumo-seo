@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+
+import { pages } from '../data/seo-pages';
+import { rapportDelCards } from '../data/rapport';
+
+const page = pages.rapport;
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonical={page.canonical}
+>
+
+<Breadcrumbs items={page.breadcrumbs} />
+
+<section class="deliverable" style="padding-top: clamp(1.5rem, 4vw, 3rem);">
+  <div class="container">
+    <SectionLabel text="Le rapport" />
+    <h1 class="reveal" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; margin-bottom: 1rem;">Ce que vous recevez : le rapport SEO interactif</h1>
+    <p class="deliverable-intro reveal">Pas un PDF g&eacute;n&eacute;rique de 50 pages. Un rapport HTML interactif, navigable, avec chaque probl&egrave;me localis&eacute; et sa solution. Voici ce qu'il contient :</p>
+
+    <div class="del-grid reveal">
+      {rapportDelCards.map((card) => (
+        <div class="del-card">
+          <h4>{card.heading}</h4>
+          <ul class="del-list">
+            {card.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLACEHOLDER SCREENSHOT ═══ -->
+<section class="page-section">
+  <div class="container">
+    <div class="reveal" style="border: 1px dashed var(--border-light); padding: 4rem 2rem; text-align: center;">
+      <p style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.8rem;">[ Capture d'&eacute;cran anonymis&eacute;e du rapport HTML - &agrave; venir ]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAILLAGE ═══ -->
+<section class="page-section" style="background: var(--bg-surface); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="reveal" style="display: flex; gap: 2rem; flex-wrap: wrap;">
+      <a href="/services/audit-seo/" class="btn-secondary">D&eacute;couvrir l'audit SEO complet &rarr;</a>
+      <a href="/resultats/" class="btn-secondary">Voir les r&eacute;sultats d'un audit r&eacute;el &rarr;</a>
+    </div>
+  </div>
+</section>
+
+</Layout>

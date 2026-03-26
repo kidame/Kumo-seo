@@ -1,0 +1,39 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import FAQItem from './FAQItem.astro';
+import type { FAQEntry } from '../data/types';
+import { faqEntries, faqTeaserIndices, faqTeaserSection as defaults } from '../data/faq';
+
+interface Props {
+  sectionLabel?: string;
+  heading?: string;
+  items?: FAQEntry[];
+  allLinkHref?: string;
+  allLinkText?: string;
+}
+
+const {
+  sectionLabel = defaults.sectionLabel,
+  heading = defaults.heading,
+  items = faqTeaserIndices.map((i) => faqEntries[i]),
+  allLinkHref = defaults.allLinkHref,
+  allLinkText = defaults.allLinkText,
+} = Astro.props;
+---
+<!-- ═══ FAQ TEASER ═══ -->
+<section class="faq">
+  <div class="container">
+    <SectionLabel text={sectionLabel} />
+    <h2 class="reveal">{heading}</h2>
+
+    <div class="faq-list reveal">
+      {items.map((item) => (
+        <FAQItem question={item.question} answer={item.answer} />
+      ))}
+    </div>
+
+    <div class="reveal" style="text-align: center; margin-top: 2rem;">
+      <a href={allLinkHref} class="btn-secondary">{allLinkText}</a>
+    </div>
+  </div>
+</section>

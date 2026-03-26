@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import MetricsBar from '../components/MetricsBar.astro';
+import ReassuranceBar from '../components/ReassuranceBar.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import MidCTA from '../components/MidCTA.astro';
+import MethodSteps from '../components/MethodSteps.astro';
+import Differentiator from '../components/Differentiator.astro';
+import CaseStudyTeaser from '../components/CaseStudyTeaser.astro';
+import FAQTeaser from '../components/FAQTeaser.astro';
+import ContactMiniForm from '../components/ContactMiniForm.astro';
+
+import { pages, buildProfessionalServiceSchema } from '../data/seo-pages';
+import { servicesShort, servicesHomeSection } from '../data/services';
+
+const page = pages.home;
+const professionalServiceSchema = buildProfessionalServiceSchema();
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonical={page.canonical}
+  jsonLd={professionalServiceSchema}
+>
+
+<!-- ═══ HERO ═══ -->
+<Hero
+  tagline={page.hero.tagline}
+  title={page.hero.title}
+  subtitle={page.hero.subtitle}
+  ctaPrimary={page.hero.ctaPrimary}
+  ctaSecondary={page.hero.ctaSecondary}
+  showScrollIndicator={page.hero.showScrollIndicator}
+/>
+
+<!-- ═══ METRICS BAR ═══ -->
+<MetricsBar />
+
+<!-- ═══ REASSURANCE BAR ═══ -->
+<ReassuranceBar />
+
+<!-- ═══ SERVICES (version courte) ═══ -->
+<section class="services" id="services">
+  <div class="container">
+    <SectionLabel text={servicesHomeSection.label} />
+    <h2 class="reveal" set:html={servicesHomeSection.headingHtml} />
+    <p class="services-intro reveal">{servicesHomeSection.intro}</p>
+
+    <div class="services-grid reveal">
+      {servicesShort.map((s) => (
+        <ServiceCard
+          number={s.number}
+          title={s.title}
+          description={s.description}
+          price={s.priceHtml}
+          priceLabel={s.priceLabel}
+          priceNote={s.priceNote}
+          ctaText={s.ctaText}
+          ctaHref={s.ctaHref}
+        />
+      ))}
+    </div>
+  </div>
+
+  <MidCTA
+    text="Vous ne savez pas par o&ugrave; commencer ?"
+    buttonText="Diagnostic gratuit en 15 min &rarr;"
+    buttonHref="/contact/"
+  />
+</section>
+
+<!-- ═══ METHOD ═══ -->
+<MethodSteps />
+
+<!-- ═══ DIFFERENTIATOR ═══ -->
+<Differentiator />
+
+<!-- ═══ CASE STUDY TEASER ═══ -->
+<CaseStudyTeaser />
+
+<!-- ═══ FAQ TEASER ═══ -->
+<FAQTeaser />
+
+<!-- ═══ CTA SECTION ═══ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">{page.ctaSection.label}</div>
+    <h2 class="reveal" set:html={page.ctaSection.headingHtml} />
+    <p class="reveal">{page.ctaSection.description}</p>
+    <a href={page.ctaSection.ctaHref} class="btn-primary reveal">{page.ctaSection.ctaText}</a>
+  </div>
+</section>
+
+<!-- ═══ CONTACT MINI FORM ═══ -->
+<ContactMiniForm />
+
+</Layout>

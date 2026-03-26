@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import MidCTA from '../../components/MidCTA.astro';
+
+import { pages } from '../../data/seo-pages';
+import { servicesFull, servicesHubSection } from '../../data/services';
+
+const page = pages.servicesHub;
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonical={page.canonical}
+>
+
+<Breadcrumbs items={page.breadcrumbs} />
+
+<section class="services" style="padding-top: clamp(1.5rem, 4vw, 3rem);">
+  <div class="container">
+    <SectionLabel text={servicesHubSection.label} />
+    <h1 class="reveal" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; margin-bottom: 1rem;">{servicesHubSection.heading}</h1>
+    <p class="services-intro reveal">{servicesHubSection.intro}</p>
+    <p class="services-intro reveal" style="margin-top: -2rem;">{servicesHubSection.intro2}</p>
+
+    <div class="services-grid reveal">
+      {servicesFull.map((s) => (
+        <ServiceCard
+          number={s.number}
+          title={s.title}
+          description={s.description}
+          details={s.details}
+          price={s.priceHtml}
+          priceLabel={s.priceLabel}
+          priceNote={s.priceNote}
+          ctaText={s.ctaText}
+          ctaHref={s.ctaHref}
+        />
+      ))}
+    </div>
+  </div>
+
+  <MidCTA
+    text="Vous ne savez pas par o&ugrave; commencer ?"
+    buttonText="Diagnostic gratuit en 15 min &rarr;"
+    buttonHref="/contact/"
+  />
+</section>
+
+<!-- ═══ MAILLAGE ═══ -->
+<section class="page-section" style="background: var(--bg-surface); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="reveal" style="display: flex; gap: 2rem; flex-wrap: wrap;">
+      <a href="/rapport/" class="btn-secondary">Voir le rapport d'audit &rarr;</a>
+      <a href="/resultats/" class="btn-secondary">Voir les r&eacute;sultats r&eacute;els &rarr;</a>
+      <a href="/contact/" class="btn-primary">Demander un diagnostic gratuit &rarr;</a>
+    </div>
+  </div>
+</section>
+
+</Layout>

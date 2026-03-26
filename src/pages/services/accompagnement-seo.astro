@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Hero from '../../components/Hero.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+
+import { pages } from '../../data/seo-pages';
+
+const page = pages.accompagnementSeo;
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonical={page.canonical}
+>
+
+<Breadcrumbs items={page.breadcrumbs} />
+
+<Hero
+  tagline={page.hero.tagline}
+  title={page.hero.title}
+  subtitle={page.hero.subtitle}
+  ctaPrimary={page.hero.ctaPrimary}
+  ctaSecondary={page.hero.ctaSecondary}
+/>
+
+<!-- ═══ MISSION 90 JOURS ═══ -->
+<section class="services">
+  <div class="container">
+    <SectionLabel text="Mission 90 jours" />
+    <h2 class="reveal">Trois mois pour transformer votre visibilit&eacute;.</h2>
+    <p class="services-intro reveal">Apr&egrave;s l'audit, la mission de 90 jours met en oeuvre les corrections prioritaires. Le budget est calibr&eacute; sur la complexit&eacute; r&eacute;elle de votre site (nombre de pages, volume de probl&egrave;mes identifi&eacute;s).</p>
+
+    <div class="del-grid reveal" style="margin-top: 3rem;">
+      <div class="del-card">
+        <h4>Ce qui est fait</h4>
+        <ul class="del-list">
+          <li>Corrections techniques prioritaires (erreurs 404, balises, canonicals)</li>
+          <li>Optimisation du contenu existant (titles, H1, meta descriptions)</li>
+          <li>Am&eacute;lioration du maillage interne</li>
+          <li>Cr&eacute;ation de contenu pour les mots-cl&eacute;s prioritaires</li>
+          <li>2 points d'avancement en visioconf&eacute;rence</li>
+          <li>Rapport de r&eacute;sultats d&eacute;taill&eacute; &agrave; 90 jours</li>
+        </ul>
+      </div>
+      <div class="del-card">
+        <h4>Ce que vous recevez chaque mois</h4>
+        <ul class="del-list">
+          <li>Suivi de positionnement sur vos mots-cl&eacute;s prioritaires</li>
+          <li>Rapport d'avancement avec actions r&eacute;alis&eacute;es</li>
+          <li>Recommandations pour le mois suivant</li>
+          <li>Acc&egrave;s direct par email et visio</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DEUX PALIERS ═══ -->
+<section class="deliverable">
+  <div class="container">
+    <SectionLabel text="Apr&egrave;s la mission" />
+    <h2 class="reveal">Deux paliers mensuels pour la suite.</h2>
+    <p class="deliverable-intro reveal">Apr&egrave;s les 90 jours, un retainer mensuel maintient et amplifie les r&eacute;sultats. Deux formules selon votre besoin :</p>
+
+    <div class="del-grid reveal">
+      <div class="del-card">
+        <h4>Monitoring : CHF 490/mois</h4>
+        <ul class="del-list">
+          <li>Suivi de positionnement hebdomadaire</li>
+          <li>Alertes Google Search Console</li>
+          <li>Reporting mensuel interpr&eacute;t&eacute;</li>
+          <li>Recommandations d'optimisation</li>
+          <li>Support par email</li>
+        </ul>
+      </div>
+      <div class="del-card">
+        <h4>Premium : CHF 1'290/mois</h4>
+        <ul class="del-list">
+          <li>Tout le palier Monitoring</li>
+          <li>2 actions majeures par mois (contenu, technique, maillage)</li>
+          <li>Reporting interpr&eacute;t&eacute; avec recommandations strat&eacute;giques</li>
+          <li>1 visioconf&eacute;rence mensuelle</li>
+          <li>Priorit&eacute; de traitement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAILLAGE ═══ -->
+<section class="page-section">
+  <div class="container">
+    <div class="reveal" style="display: flex; gap: 2rem; flex-wrap: wrap;">
+      <a href="/services/audit-seo/" class="btn-secondary">L'audit SEO (pr&eacute;requis) &rarr;</a>
+      <a href="/services/creation-site-web/" class="btn-secondary">Cr&eacute;ation de site web &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Premier pas</div>
+    <h2 class="reveal">Pr&ecirc;t &agrave; passer &agrave; l'action ?</h2>
+    <p class="reveal">Premier diagnostic gratuit en 15 minutes. Je regarde votre site et je vous dis par o&ugrave; commencer.</p>
+    <a href="/contact/" class="btn-primary reveal">Demander un diagnostic gratuit &rarr;</a>
+  </div>
+</section>
+
+</Layout>

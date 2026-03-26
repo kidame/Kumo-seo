@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Hero from '../../components/Hero.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+
+import { pages } from '../../data/seo-pages';
+import { servicesFull } from '../../data/services';
+import { rapportDelCards } from '../../data/rapport';
+
+const page = pages.auditSeo;
+const audit = servicesFull[0];
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonical={page.canonical}
+>
+
+<Breadcrumbs items={page.breadcrumbs} />
+
+<!-- ═══ HERO ═══ -->
+<Hero
+  tagline={page.hero.tagline}
+  title={page.hero.title}
+  subtitle={page.hero.subtitle}
+  ctaPrimary={page.hero.ctaPrimary}
+  ctaSecondary={page.hero.ctaSecondary}
+/>
+
+<!-- ═══ SERVICE CARD COMPLET ═══ -->
+<section class="services">
+  <div class="container">
+    <div class="services-grid reveal" style="grid-template-columns: 1fr;">
+      <ServiceCard
+        number={audit.number}
+        title={audit.title}
+        description={audit.description}
+        details={audit.details}
+        price={audit.priceHtml}
+        priceLabel={audit.priceLabel}
+        priceNote={audit.priceNote}
+      />
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CE QUE CONTIENT L'AUDIT ═══ -->
+<section class="deliverable">
+  <div class="container">
+    <SectionLabel text="Les 31 points de contr&ocirc;le" />
+    <h2 class="reveal">Ce que l'audit v&eacute;rifie. En d&eacute;tail.</h2>
+    <p class="deliverable-intro reveal">Chaque point est v&eacute;rifi&eacute; par diagnostic technique, puis analys&eacute; manuellement. Le r&eacute;sultat est un score de sant&eacute; sur 100 avec chaque probl&egrave;me localis&eacute; et sa solution.</p>
+
+    <div class="del-grid reveal">
+      {rapportDelCards.map((card) => (
+        <div class="del-card">
+          <h4>{card.heading}</h4>
+          <ul class="del-list">
+            {card.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAILLAGE ═══ -->
+<section class="page-section" style="background: var(--bg-surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 3rem; max-width: 700px;">
+      <div>
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Voir un exemple</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">D&eacute;couvrez le contenu exact du rapport HTML interactif que vous recevez.</p>
+        <a href="/rapport/" class="btn-secondary">Voir le rapport &rarr;</a>
+      </div>
+      <div>
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">R&eacute;sultats r&eacute;els</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Extrait anonymis&eacute; d'un audit r&eacute;el sur un site e-commerce de 100 pages.</p>
+        <a href="/resultats/" class="btn-secondary">Voir les r&eacute;sultats &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ETAPE SUIVANTE ═══ -->
+<section class="page-section">
+  <div class="container">
+    <div class="reveal" style="max-width: 600px;">
+      <SectionLabel text="&Eacute;tape suivante" />
+      <h3 style="font-size: 1.3rem; margin-bottom: 0.75rem;">L'accompagnement SEO continu</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">L'audit identifie les probl&egrave;mes. L'accompagnement les r&eacute;sout. Mission 90 jours avec corrections techniques, optimisation de contenu et suivi de positionnement.</p>
+      <a href="/services/accompagnement-seo/" class="btn-secondary">Voir l'accompagnement SEO &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Premier pas</div>
+    <h2 class="reveal">Pr&ecirc;t &agrave; savoir o&ugrave; vous en &ecirc;tes ?</h2>
+    <p class="reveal">Premier diagnostic gratuit en 15 minutes. Je regarde votre site en direct et vous montre les probl&egrave;mes les plus urgents.</p>
+    <a href="/contact/" class="btn-primary reveal">Demander un diagnostic gratuit &rarr;</a>
+  </div>
+</section>
+
+</Layout>

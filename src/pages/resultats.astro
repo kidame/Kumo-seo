@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CaseStudyFull from '../components/CaseStudyFull.astro';
+
+import { pages } from '../data/seo-pages';
+
+const page = pages.resultats;
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonical={page.canonical}
+>
+
+<Breadcrumbs items={page.breadcrumbs} />
+
+<div style="padding-top: clamp(1.5rem, 4vw, 3rem);">
+  <CaseStudyFull />
+</div>
+
+<!-- ═══ FUTURES ETUDES DE CAS ═══ -->
+<section class="page-section">
+  <div class="container">
+    <div class="reveal" style="border: 1px dashed var(--border-light); padding: 3rem 2rem; text-align: center;">
+      <p style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.8rem;">[ Futures &eacute;tudes de cas avec vrais clients - &agrave; venir ]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Votre tour</div>
+    <h2 class="reveal">Envie de conna&icirc;tre le score de votre site ?</h2>
+    <p class="reveal">Premier diagnostic gratuit en 15 minutes. Je regarde votre site en direct.</p>
+    <a href="/contact/" class="btn-primary reveal">Demander un diagnostic gratuit &rarr;</a>
+  </div>
+</section>
+
+</Layout>

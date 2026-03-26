@@ -1,0 +1,94 @@
+---
+import type { NavEntry } from '../data/types';
+import { isNavDropdown } from '../data/types';
+import { navEntries as defaultEntries, navCta } from '../data/navigation';
+
+interface Props {
+  entries?: NavEntry[];
+  ctaText?: string;
+  ctaHref?: string;
+}
+
+const {
+  entries = defaultEntries,
+  ctaText = navCta.text,
+  ctaHref = navCta.href,
+} = Astro.props;
+---
+<!-- ═══ NAVIGATION ═══ -->
+<nav>
+  <a href="/" class="nav-logo">
+    <span class="nav-logo-text">KUMO</span>
+    <span class="nav-logo-kanji">蜘蛛</span>
+  </a>
+  <ul class="nav-links">
+    {entries.map((entry) =>
+      isNavDropdown(entry) ? (
+        <li class="nav-item-dropdown">
+          <a href={entry.href} title={entry.title}>
+            {entry.label} <span class="nav-dropdown-arrow">&#9660;</span>
+          </a>
+          <ul class="nav-dropdown-menu">
+            {entry.items.map((sub) => (
+              <li><a href={sub.href}>{sub.label}</a></li>
+            ))}
+          </ul>
+        </li>
+      ) : (
+        <li><a href={entry.href} title={entry.title}>{entry.label}</a></li>
+      )
+    )}
+    <li><a href={ctaHref} class="nav-cta">{ctaText}</a></li>
+  </ul>
+  <button class="nav-burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Nav shrink on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) {
+      nav.style.paddingBlock = '0.75rem';
+    } else {
+      nav.style.paddingBlock = '1.25rem';
+    }
+  }, { passive: true });
+
+  // Burger toggle
+  const burger = document.querySelector('.nav-burger');
+  const links = document.querySelector('.nav-links');
+  if (burger) {
+    burger.addEventListener('click', () => {
+      links.classList.toggle('open');
+      burger.setAttribute('aria-expanded', links.classList.contains('open'));
+    });
+  }
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (links.classList.contains('open')) {
+        links.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  // Mobile dropdown toggle (two-tap: 1st opens dropdown, 2nd navigates)
+  const dropdownItem = document.querySelector('.nav-item-dropdown > a');
+  if (dropdownItem) {
+    dropdownItem.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        const parent = dropdownItem.parentElement;
+        if (!parent.classList.contains('dropdown-open')) {
+          e.preventDefault();
+          parent.classList.add('dropdown-open');
+        }
+      }
+    });
+  }
+});
+</script>

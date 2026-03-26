@@ -1,0 +1,48 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import type { DiffColumn } from '../data/types';
+import { diffSection, themColumn as defaultThem, usColumn as defaultUs } from '../data/differentiator';
+
+interface Props {
+  sectionLabel?: string;
+  heading?: string;
+  them?: DiffColumn;
+  us?: DiffColumn;
+}
+
+const {
+  sectionLabel = diffSection.label,
+  heading = diffSection.heading,
+  them = defaultThem,
+  us = defaultUs,
+} = Astro.props;
+---
+<!-- ═══ DIFFERENTIATOR ═══ -->
+<section class="diff">
+  <div class="container">
+    <SectionLabel text={sectionLabel} />
+    <h2 class="reveal">{heading}</h2>
+
+    <div class="diff-grid reveal">
+      <div class="diff-col them">
+        <h3>{them.heading}</h3>
+        {them.items.map((item) => (
+          <div class="diff-item">
+            <span class="icon" set:html={item.icon} />
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="diff-col us">
+        <h3>{us.heading}</h3>
+        {us.items.map((item) => (
+          <div class="diff-item">
+            <span class="icon" set:html={item.icon} />
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
