@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+Disallow: /audit/
+Disallow: /kit/
+Disallow: /.tmp-lighthouse/
+Disallow: /.tmp_lh/
+Disallow: /design-system.html
+Disallow: /DESIGN_SYSTEM.md
+Disallow: /METHODOLOGIE-SEO.md
+Disallow: /kumo-keyword-placement.md
+Disallow: /README.md
+Disallow: /DEPLOY.md
+Disallow: /IMAGES-PROMPT.md
+
+Sitemap: https://kumo-seo.ch/sitemap.xml

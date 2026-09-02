@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Thumbnail KUMO — triptyque comparant agence, freelance et plateforme Wix pour PME à Neuchâtel.">
+  <title>Agence web Neuchâtel — Thumbnail</title>
+  <defs>
+    <style>
+      .display { font-family: 'Instrument Serif', 'Sora', Georgia, serif; font-style: italic; font-weight: 400; }
+      .brand   { font-family: 'Sora', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; letter-spacing: 0.04em; }
+      .mono    { font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace; font-weight: 400; letter-spacing: 0.14em; }
+    </style>
+    <radialGradient id="g" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#120a22"/>
+      <stop offset="55%" stop-color="#0a0714"/>
+      <stop offset="100%" stop-color="#05030c"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8c47d1" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#8c47d1" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sg" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="0.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#g)"/>
+  <rect x="28" y="28" width="744" height="394" fill="none" stroke="#8c47d1" stroke-opacity="0.20" stroke-width="0.5"/>
+  <g stroke="#d9bff0" stroke-opacity="0.45" stroke-width="0.8">
+    <path d="M 18 36 L 36 36 M 36 18 L 36 36"/>
+    <path d="M 782 36 L 764 36 M 764 18 L 764 36"/>
+    <path d="M 18 414 L 36 414 M 36 432 L 36 414"/>
+    <path d="M 782 414 L 764 414 M 764 432 L 764 414"/>
+  </g>
+
+  <!-- Separators -->
+  <line x1="288" y1="100" x2="288" y2="320" stroke="#b57dd6" stroke-opacity="0.22" stroke-width="0.5" stroke-dasharray="3 4"/>
+  <line x1="512" y1="100" x2="512" y2="320" stroke="#b57dd6" stroke-opacity="0.22" stroke-width="0.5" stroke-dasharray="3 4"/>
+
+  <!-- LEFT : AGENCE -->
+  <g transform="translate(175 205)">
+    <circle cx="0" cy="0" r="105" fill="url(#aura)"/>
+    <g fill="none" stroke="#8c47d1" stroke-opacity="0.38" stroke-width="0.5">
+      <circle cx="0" cy="0" r="30"/>
+      <circle cx="0" cy="0" r="55"/>
+      <circle cx="0" cy="0" r="80"/>
+    </g>
+    <g fill="none" stroke="#b57dd6" stroke-opacity="0.55" stroke-width="0.7" filter="url(#sg)">
+      <polygon points="72,0 51,51 0,72 -51,51 -72,0 -51,-51 0,-72 51,-51"/>
+    </g>
+    <g fill="#d9bff0" fill-opacity="0.80">
+      <circle cx="0" cy="-55" r="2"/>
+      <circle cx="39" cy="-39" r="2"/>
+      <circle cx="55" cy="0" r="2"/>
+      <circle cx="39" cy="39" r="2"/>
+      <circle cx="0" cy="55" r="2"/>
+      <circle cx="-39" cy="39" r="2"/>
+      <circle cx="-55" cy="0" r="2"/>
+      <circle cx="-39" cy="-39" r="2"/>
+    </g>
+    <circle cx="0" cy="0" r="3.5" fill="#f5ebd8"/>
+    <text x="0" y="-92" text-anchor="middle" fill="#b57dd6" fill-opacity="0.85" class="mono" font-size="7.5">01</text>
+    <text x="0" y="115" text-anchor="middle" fill="#f5ebd8" fill-opacity="0.92" class="brand" font-size="10">AGENCE</text>
+    <text x="0" y="130" text-anchor="middle" fill="#b57dd6" fill-opacity="0.75" class="mono" font-size="6.5">ÉQUIPE &#183; PROCESS</text>
+  </g>
+
+  <!-- MIDDLE : FREELANCE -->
+  <g transform="translate(400 205)">
+    <circle cx="0" cy="0" r="90" fill="url(#aura)"/>
+    <g fill="none" stroke="#d9bff0" stroke-opacity="0.55" stroke-width="0.6">
+      <circle cx="0" cy="0" r="32"/>
+      <circle cx="0" cy="0" r="58"/>
+    </g>
+    <g stroke="#d9bff0" stroke-opacity="0.70" stroke-width="0.7" filter="url(#sg)">
+      <line x1="0" y1="-58" x2="0" y2="-32"/>
+      <line x1="41" y1="-41" x2="23" y2="-23"/>
+      <line x1="58" y1="0" x2="32" y2="0"/>
+      <line x1="41" y1="41" x2="23" y2="23"/>
+      <line x1="0" y1="58" x2="0" y2="32"/>
+      <line x1="-41" y1="41" x2="-23" y2="23"/>
+      <line x1="-58" y1="0" x2="-32" y2="0"/>
+      <line x1="-41" y1="-41" x2="-23" y2="-23"/>
+    </g>
+    <circle cx="0" cy="0" r="4.5" fill="#f5ebd8"/>
+    <text x="0" y="-78" text-anchor="middle" fill="#b57dd6" fill-opacity="0.85" class="mono" font-size="7.5">02</text>
+    <text x="0" y="115" text-anchor="middle" fill="#f5ebd8" fill-opacity="0.92" class="brand" font-size="10">FREELANCE</text>
+    <text x="0" y="130" text-anchor="middle" fill="#b57dd6" fill-opacity="0.75" class="mono" font-size="6.5">SOLO &#183; DIRECT</text>
+  </g>
+
+  <!-- RIGHT : PLATEFORME -->
+  <g transform="translate(625 205)">
+    <circle cx="0" cy="0" r="80" fill="url(#aura)"/>
+    <g fill="none" stroke="#8c47d1" stroke-opacity="0.35" stroke-width="0.5">
+      <rect x="-40" y="-40" width="80" height="80"/>
+      <rect x="-28" y="-28" width="56" height="56"/>
+      <rect x="-16" y="-16" width="32" height="32"/>
+    </g>
+    <g fill="none" stroke="#b57dd6" stroke-opacity="0.55" stroke-width="0.7" filter="url(#sg)">
+      <rect x="-50" y="-50" width="100" height="100"/>
+    </g>
+    <g fill="#d9bff0" fill-opacity="0.70">
+      <circle cx="-50" cy="-50" r="2"/>
+      <circle cx="50" cy="-50" r="2"/>
+      <circle cx="50" cy="50" r="2"/>
+      <circle cx="-50" cy="50" r="2"/>
+    </g>
+    <rect x="-4" y="-4" width="8" height="8" fill="#f5ebd8"/>
+    <text x="0" y="-68" text-anchor="middle" fill="#b57dd6" fill-opacity="0.85" class="mono" font-size="7.5">03</text>
+    <text x="0" y="115" text-anchor="middle" fill="#f5ebd8" fill-opacity="0.92" class="brand" font-size="10">PLATEFORME</text>
+    <text x="0" y="130" text-anchor="middle" fill="#b57dd6" fill-opacity="0.75" class="mono" font-size="6.5">WIX &#183; SQUARESPACE</text>
+  </g>
+
+  <!-- Bandeau KUMO -->
+  <text x="40" y="46" fill="#f5ebd8" fill-opacity="0.92" class="brand" font-size="10">KUMO</text>
+  <text x="760" y="46" text-anchor="end" fill="#b57dd6" fill-opacity="0.70" class="mono" font-size="8">08 / 08</text>
+
+  <!-- Titre -->
+  <text x="400" y="383" text-anchor="middle" fill="#f5ebd8" class="display" font-size="28">
+    Agence web<tspan fill="#b57dd6"> &#183; Neuch&#226;tel 2026</tspan>
+  </text>
+  <text x="400" y="405" text-anchor="middle" fill="#b57dd6" fill-opacity="0.85" class="mono" font-size="8.5">
+    TROIS OPTIONS &#183; UN CHOIX &#183; PME SUISSES
+  </text>
+</svg>
